@@ -1,0 +1,27 @@
+{
+  "name": "assignment13",
+  "version": "1.0.0",
+  "description": "This project is a FastAPI full-stack web application that implements JWT-based user registration and login. It includes front-end registration and login pages, client-side validation, a protected dashboard, Playwright end-to-end tests, Docker support, and GitHub Actions CI/CD integration.",
+  "main": "playwright.config.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jp998-sys/assignment12.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Jp998-sys/assignment12/issues"
+  },
+  "homepage": "https://github.com/Jp998-sys/assignment12#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1"
+  }
+}
