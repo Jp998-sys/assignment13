@@ -21,6 +21,9 @@ This project is a FastAPI full-stack web application that implements JWT-based u
 - `/dashboard` - Protected dashboard
 - `/docs` - FastAPI Swagger docs
 
+## Docker Repository Link
+https://hub.docker.com/repository/docker/jp998/assignment13/general 
+
 ## Run Locally
 ```bash
 docker compose up --build
