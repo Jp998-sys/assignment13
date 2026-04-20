@@ -1,36 +1,48 @@
 from fastapi.testclient import TestClient
-from main import app
+from app.main import app
 import uuid
 
 client = TestClient(app)
 
 
-def unique_user_data(prefix="user"):
+def test_register_user():
     unique = uuid.uuid4().hex[:8]
-    return {
-        "username": f"{prefix}_{unique}",
-        "email": f"{prefix}_{unique}@example.com",
+    user_data = {
+        "username": f"testuser_{unique}",
+        "email": f"testuser_{unique}@example.com",
         "password": "Password123"
     }
 
+    response = client.post("/register", json=user_data)
+    assert response.status_code == 201, response.json()
 
-def test_register_user():
-    user_data = unique_user_data("testuser")
-    response = client.post("/users/register", json=user_data)
-
-    assert response.status_code == 200, response.json()
-    assert response.json()["username"] == user_data["username"]
+    data = response.json()
+    assert "access_token" in data
+    assert data["token_type"] == "bearer"
+    assert data["user"]["username"] == user_data["username"]
+    assert data["user"]["email"] == user_data["email"]
 
 
 def test_login_user():
-    user_data = unique_user_data("loginuser")
-    register_response = client.post("/users/register", json=user_data)
-    assert register_response.status_code == 200, register_response.json()
+    unique = uuid.uuid4().hex[:8]
+    user_data = {
+        "username": f"loginuser_{unique}",
+        "email": f"loginuser_{unique}@example.com",
+        "password": "Password123"
+    }
 
-    response = client.post("/users/login", json={
-        "username": user_data["username"],
+    register_response = client.post("/register", json=user_data)
+    assert register_response.status_code == 201, register_response.json()
+
+    login_data = {
+        "email": user_data["email"],
         "password": user_data["password"]
-    })
+    }
 
+    response = client.post("/login", json=login_data)
     assert response.status_code == 200, response.json()
-    assert response.json()["message"] == "Login successful"
+
+    data = response.json()
+    assert "access_token" in data
+    assert data["token_type"] == "bearer"
+    assert data["user"]["email"] == user_data["email"]

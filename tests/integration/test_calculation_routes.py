@@ -1,5 +1,5 @@
 from fastapi.testclient import TestClient
-from main import app
+from app.main import app
 import uuid
 
 client = TestClient(app)
@@ -13,9 +13,10 @@ def create_test_user():
         "password": "Password123"
     }
 
-    response = client.post("/users/register", json=user_data)
-    assert response.status_code == 200, response.json()
-    return response.json()["id"]
+    response = client.post("/register", json=user_data)
+    assert response.status_code == 201, response.json()
+
+    return response.json()["user"]["id"]
 
 
 def test_create_read_update_delete_calculation():
