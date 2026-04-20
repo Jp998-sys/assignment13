@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+<div id="welcome-box" class="message success hidden"></div>
+<div id="error-message" class="message error hidden"></div>
+
+<p id="dashboard-text">Loading your dashboard...</p>
+
+<div class="button-group">
+    <a class="button-link" href="/">Home</a>
+    <a class="button-link" href="/login-page" id="logout-link">Logout</a>
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}
